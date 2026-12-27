@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তথ্য সম্পাদনা - {{ title }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="container narrow"><section class="panel">
+<h1>তথ্য সম্পাদনা</h1><p class="sub">{{ title }}</p>
+<form method="post" class="form-grid">
+{% for key, label in fields %}
+<label>{{ label }}<input name="{{ key }}" value="{{ record[key] }}" type="text" {% if loop.first %}required{% endif %}></label>
+{% endfor %}
+<button class="btn primary" type="submit">পরিবর্তন সংরক্ষণ</button>
+<a class="btn" href="{{ url_for('index') }}">ফিরে যান</a>
+</form></section></main></body></html>
