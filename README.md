@@ -1,2 +1,38 @@
-# library-management-system
-Python- based library management system
+# Library Management System
+
+লাইব্রেরির বইয়ের তথ্য সংরক্ষণ, খোঁজা, যোগ, সম্পাদনা ও মুছে ফেলার ওয়েব অ্যাপ।
+
+## চালানোর নিয়ম (Windows)
+
+1. Python 3.10 বা নতুন সংস্করণ ইনস্টল করুন।
+2. এই ফোল্ডার VS Code / PyCharm-এ খুলুন।
+3. Terminal খুলে লিখুন:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+4. ব্রাউজারে `http://127.0.0.1:5000` খুলুন।
+5. প্রথমবার `database.db` স্বয়ংক্রিয়ভাবে তৈরি হবে।
+
+## ফিচার
+- তথ্য যোগ, দেখা, সম্পাদনা, মুছে ফেলা
+- সার্চ
+- SQLite ডেটাবেজ
+- বাংলা ইন্টারফেস
+
+## GitHub-এ আপলোড
+GitHub-এ নতুন repository তৈরি করে এই ফোল্ডারের ফাইলগুলো আপলোড করুন। `venv/` এবং `database.db` আপলোড না করাই ভালো। চাইলে `.gitignore` ফাইল তৈরি করে নিচের লাইনগুলো দিন:
+
+```
+venv/
+__pycache__/
+*.pyc
+database.db
+```
+
+## নোট
+এটি শেখা ও প্রদর্শনের জন্য একটি বেসিক প্রজেক্ট। বাস্তব ব্যবহারের আগে লগইন, অনুমতি নিয়ন্ত্রণ, ব্যাকআপ, ইনপুট যাচাই এবং নিরাপত্তা আরও শক্ত করতে হবে।

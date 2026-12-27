@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div><p class="eyebrow">MANAGEMENT PORTAL</p><h1>{{ title }}</h1>
+      <p class="sub">তথ্য যোগ করুন, খুঁজুন, সম্পাদনা করুন ও মুছে ফেলুন।</p></div>
+      <span class="pill">{{ records|length }}টি রেকর্ড</span>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <section class="panel">
+      <h2>নতুন তথ্য যোগ করুন</h2>
+      <form action="{{ url_for('add') }}" method="post" class="form-grid">
+        {% for key, label in fields %}
+          <label>{{ label }}<input name="{{ key }}" type="text" placeholder="{{ label }}" {% if loop.first %}required{% endif %}></label>
+        {% endfor %}
+        <button class="btn primary" type="submit">তথ্য সংরক্ষণ করুন</button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>সংরক্ষিত তথ্য</h2>
+        <form method="get" class="search"><input name="q" value="{{ q }}" placeholder="নাম বা যেকোনো তথ্য খুঁজুন"><button class="btn" type="submit">খুঁজুন</button>
+        {% if q %}<a class="clear" href="{{ url_for('index') }}">সব দেখুন</a>{% endif %}</form>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th>{% for key, label in fields %}<th>{{ label }}</th>{% endfor %}<th>কাজ</th></tr></thead>
+        <tbody>
+        {% for row in records %}
+          <tr><td>{{ row.id }}</td>{% for key, label in fields %}<td>{{ row[key] }}</td>{% endfor %}
+          <td class="actions"><a class="btn small" href="{{ url_for('edit', record_id=row.id) }}">এডিট</a>
+          <form action="{{ url_for('delete', record_id=row.id) }}" method="post" onsubmit="return confirm('আপনি কি নিশ্চিতভাবে মুছতে চান?')"><button class="btn small danger" type="submit">ডিলিট</button></form></td></tr>
+        {% else %}
+          <tr><td colspan="{{ fields|length + 2 }}" class="empty">এখনো কোনো তথ্য নেই। উপরের ফর্ম দিয়ে প্রথম তথ্য যোগ করুন।</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+    <footer>শিক্ষামূলক প্রজেক্ট • Flask + SQLite</footer>
+  </main>
+</body>
+</html>
